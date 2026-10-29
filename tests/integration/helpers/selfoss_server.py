@@ -54,6 +54,8 @@ class SelfossServerThread(threading.Thread):
                 "SELFOSS_DB_TYPE": "sqlite",
                 "SELFOSS_PUBLIC": "1",
                 "SELFOSS_LOGGER_LEVEL": "DEBUG",
+                "SELFOSS_INSECURE_ALLOWED_PRIVATE_HOSTS": "localhost",
+                "SELFOSS_INSECURE_ALLOW_LOOPBACK_FOR_PRIVATE_HOSTS": "1",
             }
 
             for key, value in self.storage_config.items():

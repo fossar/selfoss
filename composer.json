@@ -6,6 +6,7 @@
         "php": ">= 8.2.0",
         "ext-gd": "*",
         "bramus/router": "^1.6",
+        "craftcms/url-validator": "^1.3",
         "fossar/guzzle-transcoder": "^0.3.0",
         "fossar/htmlawed": "^1.2.4.1",
         "guzzlehttp/guzzle": "^7.0",
