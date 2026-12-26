@@ -8,7 +8,6 @@ declare(strict_types=1);
  */
 
 use Rector\Config\RectorConfig;
-use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
 
 return RectorConfig::configure()
     ->withRootFiles()
@@ -20,8 +19,4 @@ return RectorConfig::configure()
     ->withPreparedSets(
         typeDeclarations: true,
     )
-    ->withSkip([
-        // Case-insensitivity leads to false positives.
-        SensitiveHereNowDocRector::class,
-    ])
 ;
