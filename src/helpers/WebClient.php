@@ -72,9 +72,14 @@ class WebClient implements ClientInterface {
             $stack->push($logger);
         }
 
+        $ssrfGuard = new SsrfGuard($this->configuration->allowPrivateHosts);
+        $stack->push($ssrfGuard, 'ssrf_guard');
+
         return [
             'allow_redirects' => [
                 'track_redirects' => true,
+                // Validate every redirect target, not only the initial URL.
+                'on_redirect' => $ssrfGuard->onRedirect(),
             ],
             'headers' => [
                 'User-Agent' => self::getUserAgent(),
@@ -90,6 +95,10 @@ class WebClient implements ClientInterface {
                 // which breaks servers that require HTTP 2.
                 // Delegate choosing protocol to curl.
                 \CURLOPT_HTTP_VERSION => \CURL_HTTP_VERSION_NONE,
+                // Restrict curl to HTTP(S) so a redirect cannot smuggle in
+                // file://, gopher:// or similar SSRF-prone schemes.
+                \CURLOPT_PROTOCOLS => \CURLPROTO_HTTP | \CURLPROTO_HTTPS,
+                \CURLOPT_REDIR_PROTOCOLS => \CURLPROTO_HTTP | \CURLPROTO_HTTPS,
             ],
             'version' => '2',
         ];

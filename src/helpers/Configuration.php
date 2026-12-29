@@ -110,6 +110,14 @@ final class Configuration {
 
     public bool $allowPublicUpdateAccess = false;
 
+    /**
+     * Allow selfoss to fetch URLs that resolve to private, loopback or
+     * otherwise reserved addresses. Keep this disabled (the default) to
+     * mitigate SSRF; enable it only if you subscribe to feeds or images
+     * hosted on your local network.
+     */
+    public bool $allowPrivateHosts = false;
+
     public string $unreadOrder = 'desc';
 
     public bool $loadImagesOnMobile = false;

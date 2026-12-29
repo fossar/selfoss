@@ -3,6 +3,9 @@
 
 **This version currently requires PHP 8.2 or newer.**
 
+### Security
+- Outgoing requests for feeds, spout content, full-text extraction, thumbnails and favicons are now checked against Server-Side Request Forgery (SSRF): URLs that use a non-HTTP(S) scheme, or whose host resolves to a loopback, private, link-local or otherwise reserved address, are refused — on the initial request and on every redirect hop. If you subscribe to feeds or images hosted on a local network, set `allow_private_hosts=1` in `config.ini` to restore the previous behaviour.
+
 ### New features
 - YouTube spout now accepts handles (starting with `@` sign). ([#1412](https://github.com/fossar/selfoss/pull/1412))
 - YouTube spout now includes the video description. ([#1412](https://github.com/fossar/selfoss/pull/1412))
