@@ -171,18 +171,18 @@ final readonly class ViewHelper {
 
         // highlight search results
         if (isset($search)) {
-            $item['sourcetitle'] = ViewHelper::highlight($item['sourcetitle'], $search);
-            $item['title'] = ViewHelper::highlight($item['title'], $search);
-            $item['content'] = ViewHelper::highlight($item['content'], $search);
+            $item['sourcetitle'] = self::highlight($item['sourcetitle'], $search);
+            $item['title'] = self::highlight($item['title'], $search);
+            $item['content'] = self::highlight($item['content'], $search);
         }
 
         if ($this->configuration->camoKey != '') {
             $item['content'] = $this->camoflauge($item['content']);
         }
 
-        $item['title'] = ViewHelper::lazyimg($item['title']);
+        $item['title'] = self::lazyimg($item['title']);
         $item['strippedTitle'] = htmLawed(htmlspecialchars_decode($item['title']), ['deny_attribute' => '*', 'elements' => '-*']);
-        $item['content'] = ViewHelper::lazyimg($item['content']);
+        $item['content'] = self::lazyimg($item['content']);
         $contentWithoutTags = strip_tags($item['content']);
         $item['wordCount'] = str_word_count($contentWithoutTags);
         $item['datetime'] = $item['datetime']->format(DateTime::ATOM);

@@ -220,7 +220,7 @@ final class Item {
      *
      * @return Item<NewExtra>
      */
-    public function withExtraData($extraData): Item {
+    public function withExtraData($extraData): self {
         return new self(
             $this->id,
             $this->title,
