@@ -196,7 +196,7 @@ final class Configuration {
             } elseif ($propertyType === LoggerLevel::class) {
                 $value = LoggerLevel::tryFrom($value);
                 if ($value === null) {
-                    throw new Exception("Unsupported value “{$value}” for property “{$propertyName}”, must be one of " . implode(', ', array_map(fn(LoggerLevel $level) => $level->value, LoggerLevel::cases())) . '.', 1);
+                    throw new Exception("Unsupported value “{$value}” for property “{$propertyName}”, must be one of " . implode(', ', array_map(fn(LoggerLevel $level): string => $level->value, LoggerLevel::cases())) . '.', 1);
                 }
             } else {
                 throw new Exception("Unknown type “{$propertyType}” for property “{$propertyName}”.", 1);
