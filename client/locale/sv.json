@@ -117,5 +117,6 @@
   "login_in_progress": "Loggar in…",
   "error_unauthorized": "{link_begin}Logga in{link_end} för att fortsätta.",
   "article_reading_time": "Lästid: {0} min",
-  "share_mastodon_label": "Dela på Mastodon"
+  "share_mastodon_label": "Dela på Mastodon",
+  "close_dialog": "Stäng"
 }
