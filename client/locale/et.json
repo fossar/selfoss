@@ -117,5 +117,6 @@
   "error_loading_stats": "Statistika laadimine ei õnnestu:",
   "error_saving_color": "Uue värvi salvestamine ei õnnestu:",
   "error_offline_storage": "Vallasrežiimis andmehoidla viga: {0}. Uuesti laadimine võib viga parandada. Lülitame vallasrežiimi esialgu välja.",
-  "error_share_native_abort": "Kirje jagamine ei õnnestu - kas brauseris pole ühtegi jagamisviisi seadistatud või katkestasid jagamise."
+  "error_share_native_abort": "Kirje jagamine ei õnnestu - kas brauseris pole ühtegi jagamisviisi seadistatud või katkestasid jagamise.",
+  "close_dialog": "Sulge"
 }
