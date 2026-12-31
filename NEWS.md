@@ -55,11 +55,11 @@
 - Authentication will now also log user out when the credentials in the config change. ([#1491](https://github.com/fossar/selfoss/pull/1491))
 - Requests from loopback IP address now give full access to all operations, not just update. Additionally, IPv6 loopback address is recognized and proxies are ignored. ([#1491](https://github.com/fossar/selfoss/pull/1491))
 - [Tracy](https://tracy.nette.org/) is now used for error handling, resulting in much nicer error messages. ([#1298](https://github.com/fossar/selfoss/pull/1298))
-- **Security:** Nginx configurations on the wiki and in `.nginx.conf` allowed access to `data/cache` and `cliupdate.php`, please review your deployment if it does not suffer from these issues. ([#1700](https://github.com/fossar/selfoss/pull/1700))
-  - `https://yourselfossurl.com/data/fulltextrss/README.md` should return HTTP error 404 Not Found.
-    If it does not, please update your configuration according to `.nginx.conf`.
-  - `https://yourselfossurl.com/cliupdate.php` should return HTTP error 404 Not Found.
-    If it does not, please change the `location` block containing `fastcgi_pass` from `location ~ \.php$` to `location ^~ /index.php` to only allow executing `index.php`.
+- **Security:** Nginx configurations on the wiki and in `.nginx.conf` allowed access to `data/cache` and `cliupdate.php`. It has been fixed to only allow access to files that selfoss expects.([#1700](https://github.com/fossar/selfoss/pull/1700), [GHSA-pr2h-4r4p-w9qj](https://github.com/fossar/selfoss/security/advisories/GHSA-pr2h-4r4p-w9qj))\
+  Please review your deployment to make sure it does not suffer from the following issues:
+  - `https://yourselfossurl.com/data/fulltextrss/README.md` and `https://yourselfossurl.com/cliupdate.php` should return HTTP error 404 Not Found. \
+    If they don’t, please update your configuration according to `.nginx.conf`.
+  - If you have have any custom `location` blocks, please check that they are still accessible.
 - **Security:** `cliupdate.php` can only be run using CLI, no longer via HTTP. ([#1700](https://github.com/fossar/selfoss/pull/1700))
 
 #### For developers
