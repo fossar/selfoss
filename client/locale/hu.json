@@ -23,7 +23,7 @@
   "source_edit": "Módosítás",
   "source_delete": "Törlés",
   "source_warn": "Biztos törölhető a hírforrás?",
-  "source_new": "Új hírforrás",
+  "source_new": "Nem mentett új hírforrás",
   "source_title": "Cím",
   "source_tags": "Címkék",
   "source_comma": "(vesszővel tagolva)",
@@ -117,5 +117,6 @@
   "error_loading": "Betöltési hiba:",
   "error_loading_stats": "Nem sikerült betölteni a böngészési statisztikát:",
   "error_offline_storage_not_available": "Nem áll rendelkezésre tároló a kapcsolat nélküli módhoz. Ellenőrizni kell, hogy a böngésző támogatja-e az {0}IndexedDB API{1}-t, illetve Google Chrome alapú böngészőben a selfoss nem használható inkognitó módban.",
-  "error_invalid_subsection": "Érvénytelen aloldal:"
+  "error_invalid_subsection": "Érvénytelen aloldal:",
+  "close_dialog": "Bezárás"
 }
