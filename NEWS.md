@@ -60,6 +60,7 @@
     If it does not, please update your configuration according to `.nginx.conf`.
   - `https://yourselfossurl.com/cliupdate.php` should return HTTP error 404 Not Found.
     If it does not, please change the `location` block containing `fastcgi_pass` from `location ~ \.php$` to `location ^~ /index.php` to only allow executing `index.php`.
+- **Security:** `cliupdate.php` can only be run using CLI, no longer via HTTP. ([#1700](https://github.com/fossar/selfoss/pull/1700))
 
 #### For developers
 - Back-end source code is now checked using [PHPStan](https://phpstan.org/). ([#1409](https://github.com/fossar/selfoss/pull/1409))
