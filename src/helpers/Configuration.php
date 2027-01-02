@@ -37,6 +37,21 @@ final class Configuration {
     /** @internal */
     public string $ftrssCustomDataDir = '%datadir%/fulltextrss';
 
+    /**
+     * @internal
+     * Comma-separated list of hostnames that should be allowed despite resolving to private IP range
+     *
+     * Will still ignore loopback (e.g. `localhost`) unless `insecureAllowLoopbackForPrivateHosts` is also enabled.
+     */
+    public string $insecureAllowedPrivateHosts = '';
+
+    /**
+     * @internal
+     *
+     * Whether to allow fetching content from hosts listed in `insecureAllowedPrivateHosts` that resolve to loopback addresses
+     */
+    public bool $insecureAllowLoopbackForPrivateHosts = false;
+
     // Rest of the values.
 
     /** Debugging level */

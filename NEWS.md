@@ -34,6 +34,10 @@
 - **Security:** Reject unsupported configuration types. ([#1638](https://github.com/fossar/selfoss/pull/1638))
 - Support HTTP 2 only sites. ([#1661](https://github.com/fossar/selfoss/pull/1661))
 - Fix error 500 when marking an empty list of items as read with MySQL or PostgreSQL. ([#1667](https://github.com/fossar/selfoss/pull/1667))
+- **Security:** Fetching resources from private and reserved IP address ranges is disabled by default to prevent [SSRF](https://en.wikipedia.org/wiki/Server-side_request_forgery). ([#1699](https://github.com/fossar/selfoss/pull/1699))
+  - You can selectively allow hostnames with the internal `insecure_allowed_private_hosts=localhost,my.feeds.local,some.other.site` option.
+  - `localhost` and other loopback addresses will additionally require `insecure_allow_loopback_for_private_hosts=1`.
+  - It can be completely disabled using `insecure_allowed_private_hosts=*` but that is **not recommended**.
 
 ### Customization changes
 - Custom spouts must explicitly pass `null` to `Item::__construct()` when they do not need the `extraData` argument. ([#1415](https://github.com/fossar/selfoss/pull/1415))

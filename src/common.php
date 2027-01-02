@@ -20,6 +20,7 @@ use Selfoss\helpers\Database\PdoMysqlFactory;
 use Selfoss\helpers\Database\PdoPgsqlFactory;
 use Selfoss\helpers\Database\PdoSqliteFactory;
 use Selfoss\helpers\DatabaseConnection;
+use Selfoss\helpers\UrlValidatorFactory;
 use Selfoss\helpers\WebClient;
 use Slince;
 use Slince\Di\Container;
@@ -267,6 +268,11 @@ $container
 
 $container
     ->register(ContainerInterface::class, $container)
+    ->setShared(true)
+;
+
+$container
+    ->register(UrlValidatorFactory::class)
     ->setShared(true)
 ;
 

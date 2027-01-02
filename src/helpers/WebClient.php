@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Selfoss\helpers;
 
+use CraftCms\UrlValidator\UrlValidationException;
 use Exception;
 use Fossar\GuzzleTranscoder\GuzzleTranscoder;
 use GuzzleHttp;
@@ -29,6 +30,7 @@ class WebClient implements ClientInterface {
     public function __construct(
         private readonly Configuration $configuration,
         private readonly HttpFactory $httpFactory,
+        private readonly UrlValidatorFactory $urlValidatorFactory,
         private readonly Logger $logger
     ) {
     }
@@ -70,6 +72,11 @@ class WebClient implements ClientInterface {
                 \Psr\Log\LogLevel::DEBUG
             );
             $stack->push($logger);
+        }
+
+        $urlValidator = $this->urlValidatorFactory->create();
+        if ($urlValidator !== null) {
+            \CraftCms\UrlValidator\GuzzleMiddleware::push($stack, $urlValidator);
         }
 
         return [
@@ -118,6 +125,7 @@ class WebClient implements ClientInterface {
      * @param ?string $agentInfo Extra user agent info to use in the request
      *
      * @throws GuzzleHttp\Exception\GuzzleException When an error is encountered
+     * @throws UrlValidationException When $url resolves to a private or reserved IP address
      * @throws Exception Unless 200 0K response is received
      */
     public function request(string $url, ?string $agentInfo = null): string {
