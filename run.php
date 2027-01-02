@@ -3,40 +3,44 @@
 declare(strict_types=1);
 
 // Only run this if running from PHP embedded server.
-if (PHP_SAPI === 'cli-server') {
-    $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '';
+if (PHP_SAPI !== 'cli-server') {
+    http_response_code(403);
+    echo 'run.php must be run using php -S';
+    exit(1);
+}
 
-    if (preg_match('/\.(?:js|ico|gif|jpg|png|css|asc|txt|svg)$/', $path)) {
-        // Serves customization.
-        if (preg_match('/^\/user\.(js|css)$/', $path)) {
-            return false;
-        }
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '';
 
-        // Serves frontend.
-        if (preg_match('/^\/public/', $path)) {
-            return false;
-        }
+if (preg_match('/\.(?:js|ico|gif|jpg|png|css|asc|txt|svg)$/', $path)) {
+    // Serves customization.
+    if (preg_match('/^\/user\.(js|css)$/', $path)) {
+        return false;
+    }
 
-        // Serves favicons and thumbnails.
-        if (preg_match('/^\/data/', $path)) {
-            return false;
-        }
+    // Serves frontend.
+    if (preg_match('/^\/public/', $path)) {
+        return false;
+    }
 
-        // The rewrite rules do not match real servers perfectly –
-        // Apache would use an internal redirect instead of HTTP one.
+    // Serves favicons and thumbnails.
+    if (preg_match('/^\/data/', $path)) {
+        return false;
+    }
 
-        // Redirects to proper location for images.
-        if (preg_match('/\/(favicons|thumbnails)/', $path)) {
-            header('Location: /data' . $path);
-            exit;
-        }
+    // The rewrite rules do not match real servers perfectly –
+    // Apache would use an internal redirect instead of HTTP one.
 
-        // Redirects to proper location for frontend.
-        header('Location: /public' . $path);
+    // Redirects to proper location for images.
+    if (preg_match('/\/(favicons|thumbnails)/', $path)) {
+        header('Location: /data' . $path);
         exit;
     }
 
-    // taken from cli arg, hack for updater
-    $_SERVER['SERVER_ADDR'] = $_SERVER['SERVER_NAME'];
-    require 'index.php';
+    // Redirects to proper location for frontend.
+    header('Location: /public' . $path);
+    exit;
 }
+
+// taken from cli arg, hack for updater
+$_SERVER['SERVER_ADDR'] = $_SERVER['SERVER_NAME'];
+require 'index.php';
